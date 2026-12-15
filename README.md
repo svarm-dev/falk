@@ -25,6 +25,23 @@ Use the raw GitHub URL, not `/blob/…` — blob pages are HTML and will not run
 
 Claude Code does not print usage JSON on the TTY. `falk --hard-limit 0.50 -- claude` tails `~/.claude/projects/<cwd>/*.jsonl` for `message.usage` instead. Set `FALK_CLAUDE_JSONL=0` to disable.
 
+## Observe one attempt
+
+Use [`falk-observe`](docs/observe.md) to check a JSON usage report without
+launching a command. It reads one line from stdin and returns a JSON summary
+after EOF. A token limit only changes the reported signal.
+
+Build and run the observer from a checkout.
+
+```bash
+cargo build --release --locked -p falk-cli --bin falk-observe
+./target/release/falk-observe --max-tokens 12 <<'JSON'
+{"version":1,"id":"example","attempt":"12345678-9abc-4def-8123-456789abcdef","work_hash":"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","phase":"proposal","elapsed_ms":42,"usage":{"input_tokens":10,"cached_input_tokens":7,"output_tokens":2}}
+JSON
+```
+
+The example reports `"total_tokens":12` and `"signal":"token_limit"`.
+
 ## Dual identity
 
 **Standalone (default).** Anyone can run falk with zero knowledge of Svärm:

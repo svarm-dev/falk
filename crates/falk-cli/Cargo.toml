@@ -11,6 +11,10 @@ default-run = "falk"
 name = "falk"
 path = "src/main.rs"
 
+[[bin]]
+name = "falk-observe"
+path = "src/observe.rs"
+
 [dependencies]
 falk-config.workspace = true
 falk-pty.workspace = true
@@ -19,6 +23,9 @@ falk-finops.workspace = true
 falk-telemetry.workspace = true
 anyhow.workspace = true
 clap.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
 rust_decimal.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
@@ -26,7 +33,6 @@ nix.workspace = true
 
 [dev-dependencies]
 falk-config.workspace = true
-serde_json.workspace = true
 
 [lints]
 workspace = true
